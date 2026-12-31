@@ -1,0 +1,192 @@
+/* ==========================================================================
+   Customer Purchase Behavior — 3D Analytics Studio
+   Theme stylesheet. Color tokens below are substituted by app.py at load
+   time (Streamlit cannot read CSS custom properties from a plain <link>,
+   so app.py does a simple find/replace before injecting this file).
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Poppins', sans-serif;
+}
+
+.stApp {
+    background: radial-gradient(circle at 10% 10%, #1b1c3a 0%, __BG_DARK__ 55%);
+    color: #EDEDF5;
+}
+
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #171830 0%, #0F1021 100%);
+    border-right: 1px solid #2d2e4a;
+}
+
+/* ---- Readability fixes: Streamlit's default text is a low-contrast gray
+   that nearly disappears on this dark background. Force every heading,
+   widget label, metric label and caption to a bright, legible color. ---- */
+
+h1, h2, h3, h4, h5, h6,
+.stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4 {
+    color: #F2F2FC !important;
+}
+
+/* Sidebar section headers: "### Dataset", "### Filters", "### Model settings" */
+section[data-testid="stSidebar"] h3 {
+    color: #D6D8FA !important;
+    font-weight: 700;
+}
+
+/* Widget labels: "Gender", "Age range", "Estimated salary range",
+   "Number of trees", "Max depth", "Test set size", etc. */
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label,
+.stSlider label p,
+.stMultiSelect label p,
+.stSelectbox label p {
+    color: #E3E4FA !important;
+    font-weight: 500;
+    opacity: 1 !important;
+}
+
+/* Metric labels: "Customers", "Purchase rate", "Avg. age", "Avg. salary"
+   Streamlit nests this text in different wrapper tags across versions
+   (label > div > p, or just a span), so target every descendant and the
+   wrapper itself rather than guessing one tag path. */
+[data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] p,
+[data-testid="stMetricLabel"] span,
+[data-testid="stMetricLabel"] div,
+[data-testid="stMetricLabel"] label {
+    color: #D6D8FA !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #D6D8FA !important;
+}
+
+/* Slider min/max endpoint numbers and the floating current-value bubble */
+div[data-testid="stTickBar"] p,
+div[data-baseweb="slider"] div[role="slider"] {
+    color: #E3E4FA !important;
+}
+
+/* st.caption() text and any small/help text */
+[data-testid="stCaptionContainer"],
+small {
+    color: #ACAEDC !important;
+}
+
+/* Plain body / markdown paragraph text */
+.stMarkdown p, .stMarkdown span, .stMarkdown li {
+    color: #D7D8F4;
+}
+
+.hero {
+    padding: 28px 32px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, __PRIMARY__33, __ACCENT2__22 60%, __ACCENT__22);
+    border: 1px solid #3a3b63;
+    margin-bottom: 18px;
+}
+.hero h1 {
+    font-weight: 800;
+    font-size: 2.1rem;
+    margin: 0 0 6px 0;
+    background: linear-gradient(90deg, __PRIMARY__, __ACCENT2__ 50%, __ACCENT__);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero p {
+    color: #c7c8e8;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+div[data-testid="stMetric"] {
+    background: __CARD__;
+    border: 1px solid #30325a;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 18px rgba(127,90,240,0.12);
+}
+
+div[data-testid="stMetricValue"] {
+    background: linear-gradient(90deg, __PRIMARY__, __ACCENT__);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.block-card {
+    background: __CARD__;
+    border: 1px solid #30325a;
+    border-radius: 18px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+}
+
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+}
+.stTabs [data-baseweb="tab"] {
+    background: __CARD__;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 18px;
+    border: 1px solid #30325a;
+}
+/* Inactive tab text ("Overview", "3D Explorer", "Predict") is colored
+   dark by Streamlit's own internal styles, which load after this file
+   and can out-rank a simple selector. Cast the widest possible net —
+   match by data-baseweb, by role="tab", and by plain <button> — and
+   force EVERY descendant element with a universal selector, not just
+   p/span/div, so nesting depth or tag choice can't dodge the rule. */
+.stTabs [data-baseweb="tab"],
+.stTabs [role="tab"],
+.stTabs button {
+    color: #D6D8FA !important;
+}
+.stTabs [data-baseweb="tab"] *,
+.stTabs [role="tab"] *,
+.stTabs button * {
+    color: #D6D8FA !important;
+    -webkit-text-fill-color: #D6D8FA !important;
+    opacity: 1 !important;
+}
+.stTabs [aria-selected="true"] {
+    background: linear-gradient(120deg, __PRIMARY__55, __ACCENT2__33);
+    font-weight: 600;
+}
+.stTabs [aria-selected="true"],
+.stTabs [aria-selected="true"] * {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+.stButton>button {
+    background: linear-gradient(90deg, __PRIMARY__, __ACCENT2__);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+}
+.stButton>button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(127,90,240,0.4);
+}
+
+.verdict-yes {
+    background: linear-gradient(120deg, __ACCENT__33, __ACCENT__11);
+    border: 1px solid __ACCENT__;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+}
+.verdict-no {
+    background: linear-gradient(120deg, __ACCENT2__33, __ACCENT2__11);
+    border: 1px solid __ACCENT2__;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+}
